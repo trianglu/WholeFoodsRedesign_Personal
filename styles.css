@@ -1,0 +1,886 @@
+:root {
+    /* Whole Foods Green System */
+    --green-dark:   #004e36;
+    --green-mid:    #006f46;
+    --green-light:  #2c8746;
+
+    /* Text Colors */
+    --text-dark:    #2e2d2b;
+    --text-light:   #e4e4e4;
+
+    /* Placeholder Gray */
+    --placeholder:  #8f8f8f;
+
+    /* Backgrounds */
+    --bg-white:     #ffffff;
+    --bg-green:     var(--green-dark);
+}
+
+/* App container */
+#app {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+/* Typography */
+.header, h1, h2, h3, button {
+    font-family: "EB Garamond", serif;
+}
+
+body, p, input, .details {
+    font-family: "Lora", serif;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-green);
+    color: var(--text-light);
+}
+
+/* Screens */
+.screen {
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Logo */
+.logo {
+    width: 250px;
+    margin: 0 auto;
+    display: block;
+}
+
+/* NAVBAR */
+#navbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--green-dark);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10000;
+}
+
+#navbar button {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 16px;
+    font-family: "EB Garamond", serif;
+}
+
+/* Input boxes */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background-color: #ffffff;
+    color: var(--text-dark);
+}
+
+input::placeholder {
+    color: var(--placeholder);
+}
+
+/* Standard buttons */
+button {
+    background-color: var(--green-light);
+    border: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: "EB Garamond", serif;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 10px 0;
+}
+
+/* Wide buttons (QR + coupon buttons) */
+.wide-btn {
+    width: 90%;
+    margin: 10px auto;
+    padding: 14px;
+    font-size: 18px;
+    display: block;
+}
+
+/* QR placeholder box */
+.box.qr-placeholder {
+    width: 90%;
+    height: 120px;
+    background: black;
+    border-radius: 8px;
+    margin: 20px auto;
+}
+
+/* Discount section title */
+.section-title {
+    text-align: center;
+    margin-top: 20px;
+    font-family: "EB Garamond", serif;
+}
+
+/* DISCOUNT GRID */
+.discount-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+/* Discount buttons */
+.discount-btn {
+    background: var(--green-mid);
+    color: white;
+    border-radius: 10px;
+    padding: 6px;
+    font-size: 13px; /* original */
+    height: 60px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    white-space: normal;
+}
+
+.discount-btn,
+.discount-btn:hover,
+.discount-btn:active {
+    background-color: var(--green-mid) !important;
+}
+
+/* --- POPUP OVERLAY --- */
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+  
+.popup-box {
+    background: white;
+    padding: 20px;
+    width: 300px;
+    border-radius: 10px;
+    text-align: center;
+}
+  
+.popup-box button {
+    margin: 8px 0;
+}
+  
+.close-btn {
+    background: #ccc;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+  
+.list-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    width: 100%;
+    margin-top: 5px;
+}  
+
+/* Popup container */
+.popup {
+    background: white;
+    padding: 24px;
+    width: 85%;
+    max-width: 360px;
+    border-radius: 14px;
+    text-align: center;
+    font-family: "Lora", serif;
+    color: var(--text-dark);
+}
+
+/* Popup buttons */
+.popup button {
+    width: 45%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+/* PROFILE SCREEN */
+#profile-container {
+    padding-top: 40px;
+    padding-bottom: 120px;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* Profile Header Card */
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255,255,255,0.07);
+    padding: 30px 20px;
+    margin: 0 auto 30px;
+    width: 85%;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+}
+
+/* Profile Image */
+.profile-photo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--green-light);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    margin-bottom: 10px;
+}
+
+/* Greeting header */
+.profile-header h2 {
+    font-size: 28px;
+    margin-top: 12px;
+    font-weight: 700;
+    color: white;
+}
+
+/* Profile Details (rows) */
+.profile-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    padding: 16px 20px;
+    margin: 14px auto;
+    width: 85%;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    color: white;
+    font-size: 18px;
+}
+
+/* Left Label */
+.profile-section .label {
+    font-weight: 600;
+    color: #e9e9e9;
+    font-size: 18px;
+    background: none;
+    padding: 0;
+}
+
+/* Right Value */
+.profile-section .value {
+    text-align: right;
+    color: #dcdcdc;
+    font-size: 18px;
+}
+
+/* Settings Buttons Section */
+.profile-buttons {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile-buttons button {
+    width: 80%;
+    padding: 14px 20px;
+    background: var(--green-light);
+    border-radius: 12px;
+    color: white;
+    font-size: 20px;
+    font-family: "EB Garamond", serif;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    transition: 0.15s ease-in-out;
+}
+
+.profile-buttons button:hover {
+    background: var(--green-mid);
+    transform: translateY(-2px);
+}
+/*List Buttons*/
+.list-buttons {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    gap: 15px;             
+    margin: 20px 0;
+}
+
+.list-buttons button {
+    width: 200px;         
+    padding: 12px 20px;
+    background-color: var(--green-light);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: "EB Garamond", serif;
+    font-size: 16px; /* original */
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.list-buttons button:hover {
+    background-color: var(--green-mid);
+}
+
+/* PRODUCT LIST SCREEN */
+.product-image {
+    width: 100px;
+    height: auto;
+    overflow: hidden;
+}
+ 
+.product-image img {
+    width: 100%;
+    height: auto;
+}
+
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; 
+    gap: 20px;                
+    margin-top: 20px;  
+}
+
+.product-card {
+    margin-bottom: 50px;
+    flex-basis: calc(33.33% - 20px);
+}
+
+#saved-coupons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 90%;
+    margin: 20px auto 80px;
+    padding: 0;
+    list-style: none;
+}
+
+.coupon-item {
+    background: var(--green-mid);
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 14px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    white-space: normal;
+}
+
+.remove-btn {
+    background: red;
+    border: none;
+    color: white;
+    font-size: 16px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.highlight {
+    background: #ffea70;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin: 8px;
+    width: 200px;
+    display: inline-block;
+    vertical-align: top;
+    color: var(--green-mid);
+}
+
+.product-image img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;      
+    border-radius: 10px;
+}
+
+#list-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+}
+
+.list-item-card,
+.product-card {
+    width: 150px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    color: var(--green-mid);
+}
+
+.list-item-card img,
+.product-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.list-item-card h3,
+.product-card h3 {
+    font-size: 16px;
+    margin: 10px 0 6px;
+}
+
+.list-item-card p,
+.product-card p {
+    margin: 0;
+    font-weight: bold;
+    color: #4caf50;
+}
+
+.back-btn {
+    margin: 20px;
+    padding: 10px 14px;
+    border: none;
+    background: #333;
+    color: #fff;
+    border-radius: 6px;
+}
+
+.remove-item-btn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 8px 10px;
+    margin-top: 10px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.remove-item-btn:hover {
+    background: #e63939;
+}
+
+/* Remove confirmation popup */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    color: var(--text-light);
+}
+  
+.popup-box {
+    background: #fff;
+    padding: 20px;
+    width: 300px;
+    border-radius: 10px;
+    text-align: center;
+    color: var(--green-mid);
+}
+  
+.popup-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+  
+.confirm-btn {
+    background: #4CAF50;
+    color: var(--text-light);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    width: 45%;
+}
+  
+.cancel-btn {
+    background: #ccc;
+    color: var(--text-dark);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    width: 45%;
+}
+
+.detail-card {
+    text-align: center;
+    padding: 20px;
+}
+  
+.detail-image {
+    width: 70%;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+  
+.price {
+    font-size: 22px;
+    color: #4CAF50;
+    font-weight: bold;
+    margin: 10px 0;
+}
+  
+.description {
+    font-size: 16px;
+    color: var(--placeholder);
+    padding: 10px 20px;
+}
+
+.add-to-list-btn {
+    background: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+.category, .stock {
+    font-size: 16px;
+    color: var(--placeholder);
+    margin: 5px 0;
+}
+
+.text-input {
+    width: 90%;
+    padding: 8px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}  
+
+.checkout-btn {
+    background: #2ecc71;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    font-size: 18px;
+    border-radius: 8px;
+    margin: 20px 0;
+    width: 200px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 10px;
+    margin: 12px 0;
+    border-radius: 10px;
+    color: var(--green-mid);
+}
+  
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    margin-right: 15px;
+}  
+
+/* Profile header container */
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    margin-bottom: 20px;
+}
+
+/* Circular profile photo */
+.profile-photo {
+    width: 120px;      
+    height: 120px;
+    border-radius: 50%; 
+    object-fit: cover;  
+    border: 3px solid #e0e0e0; 
+    margin-bottom: 10px;
+}
+
+/* Checkmark image style */
+#checkmark {
+    width: 300px;
+    height: auto;
+    align-self: center;
+  }
+
+/* ---------------------------- */
+/* TYPOGRAPHY UPGRADE — BIGGER */
+/* ---------------------------- */
+
+body {
+    font-size: 18px; 
+    line-height: 1.5;
+}
+
+/* Headings */
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 22px;
+}
+
+/* Buttons */
+button,
+.wide-btn,
+.list-buttons button {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Discount buttons */
+.discount-btn {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Profile screen text */
+.profile-header h2 {
+    font-size: 26px;
+}
+
+.profile-section .label,
+.profile-section .value {
+    font-size: 18px;
+}
+
+/* ---------------------------- */
+/*  UI ENHANCEMENTS */
+/* ---------------------------- */
+
+/* Smooth gradient background for modern premium look */
+body {
+    background: linear-gradient(180deg, #004e36 0%, #006f46 100%);
+}
+
+/* Add spacing to center content vertically better */
+.home-screen {
+    padding-top: 60px;
+}
+
+/* Modern button styling */
+button,
+.wide-btn {
+    background-color: var(--green-light);
+    border: none;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    margin: 12px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+button:hover,
+.wide-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+}
+
+/* Make QR placeholder look like a real card */
+.qr-placeholder {
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+}
+
+/* Upgrade discount cards */
+.discount-btn {
+    height: 80px; 
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    transition: transform 0.12s ease;
+}
+
+.discount-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Improve section title visuals */
+.section-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    margin-top: 40px;
+    letter-spacing: 0.3px;
+    color: white;
+}
+
+/* Make logo spacing cleaner */
+.logo {
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+
+/* =============================== */
+/* LIST PAGE STYLING         */
+/* =============================== */
+
+.list-page {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.list-card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    width: 80%;
+    max-width: 380px;
+    margin: 0 auto;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    backdrop-filter: blur(6px);
+}
+
+.list-card button {
+    margin: 12px 0;
+}
+
+.list-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: white;
+}
+
+
+/* Confirmation page styles */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.6s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+#confirmation-wrapper {
+  text-align: center;
+  margin-top: 30px;
+  padding: 20px;
+}
+
+#checkmark {
+  width: 120px;
+  display: block;
+  margin: 20px auto;
+}
+
+.home-btn {
+  margin-top: 20px;
+  padding: 10px 30px;
+  border: none;
+  background-color: var(--green-light);
+  color: var(--text-light);
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.home-btn:hover {
+  background-color: var(--green-mid);
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+}
+
+  .qty-btn {
+    padding: 3px 8px;
+    font-size: 18px;
+}
+
+  .qty-num {
+    min-width: 20px;
+    text-align: center;
+}
+
+.qty-display {
+    display: inline-block;
+    min-width: 24px;
+    text-align: center;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+  
+  .qty-animate-plus {
+    transform: scale(1.25);
+    color: #2ecc71;
+}
+  
+.qty-animate-minus {
+    transform: scale(1.25);
+    color: #e74c3c;
+}
