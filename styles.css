@@ -884,3 +884,7 @@ button:hover,
     transform: scale(1.25);
     color: #e74c3c;
 }
+
+.hidden {
+    display: none;
+}  

@@ -1,6 +1,9 @@
 function login() {
-    window.location.href = "home.html";
-}
+    document.getElementById("screen-login").classList.add("hidden");
+    document.getElementById("screen-home").classList.remove("hidden");  
+    document.getElementById("navbar").classList.remove("hidden");
+  }
+  
 
   let selectedCoupon = "";
   
